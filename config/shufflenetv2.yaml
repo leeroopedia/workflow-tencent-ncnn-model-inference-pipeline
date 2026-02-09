@@ -1,0 +1,32 @@
+# Configuration for ShuffleNetV2 inference
+#
+# ShuffleNetV2 uses different preprocessing than SqueezeNet:
+# no mean subtraction, but 1/255 normalization.
+
+net:
+  num_threads: 4
+  use_vulkan_compute: false
+  lightmode: true
+  use_fp16_storage: true
+  use_packing_layout: true
+  use_int8_inference: true
+
+model:
+  param_path: "models/shufflenet_v2_x0.5.param"
+  bin_path: "models/shufflenet_v2_x0.5.bin"
+
+preprocessing:
+  target_width: 224
+  target_height: 224
+  mean_vals: null
+  norm_vals: [0.00392156862, 0.00392156862, 0.00392156862]  # 1/255
+  pixel_type: 2  # BGR
+
+inference:
+  input_name: "data"
+  output_name: "fc"
+
+postprocessing:
+  top_k: 5
+  apply_softmax: true  # ShuffleNetV2 outputs logits, not probabilities
+  labels_file: null

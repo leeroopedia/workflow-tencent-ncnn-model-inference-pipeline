@@ -1,0 +1,40 @@
+# Default configuration for ncnn Model Inference Pipeline
+#
+# This file configures all 5 pipeline steps. Adjust values to match
+# your model's requirements.
+
+# Step 1: Net configuration
+net:
+  num_threads: 4
+  use_vulkan_compute: false
+  lightmode: true
+  use_fp16_storage: true
+  use_packing_layout: true
+  use_int8_inference: true
+
+# Step 2: Model files
+model:
+  param_path: "models/squeezenet_v1.1.param"
+  bin_path: "models/squeezenet_v1.1.bin"
+
+# Step 3: Input preprocessing
+preprocessing:
+  target_width: 227
+  target_height: 227
+  # Per-channel mean values to subtract (BGR order for SqueezeNet)
+  mean_vals: [104.0, 117.0, 123.0]
+  # Per-channel normalization (scale) values; null to skip
+  norm_vals: null
+  # Pixel type: 1=RGB, 2=BGR, 4=GRAY
+  pixel_type: 2
+
+# Step 4: Blob names (from .param file)
+inference:
+  input_name: "data"
+  output_name: "prob"
+
+# Step 5: Postprocessing
+postprocessing:
+  top_k: 5
+  apply_softmax: false
+  labels_file: null  # Path to labels.txt (one class name per line)
